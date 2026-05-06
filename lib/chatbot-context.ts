@@ -1,5 +1,6 @@
 import { KPI_DEFINITIONS, KPI_HELP_PATH, getKpiHelpHref } from "@/lib/kpi-definitions"
 import { getFleetKpis, getMachineKpis } from "@/lib/kpi-utils"
+import { getModelFamily, modelFamilies } from "@/lib/model-families"
 import { getAppDataset } from "@/lib/supabase-data"
 
 function formatDate(value: string | null) {
@@ -23,6 +24,7 @@ export async function getChatbotContext(pathname: string) {
       `KPI definitions:\n${kpiGuide}`,
       `Machines: ${machines.map((machine) => `${machine.name} (${machine.status}, ${machine.location})`).join("; ") || "None"}`,
       `Models: ${models.map((model) => `${model.name} (${model.family}, ${model.status})`).join("; ") || "None"}`,
+      `Model families: ${modelFamilies.map((family) => `${family.name}: ${family.summary}`).join("; ")}`,
       `Recent maintenance: ${
         recentMaintenance.map((log) => `${formatDate(log.timestamp)} - ${log.machineId} - ${log.description}`).join("; ") || "None"
       }`,
@@ -33,6 +35,7 @@ export async function getChatbotContext(pathname: string) {
 
   const machineMatch = pathname.match(/^\/machines\/([^/]+)/)
   const modelMatch = pathname.match(/^\/models\/([^/]+)/)
+  const familyMatch = pathname.match(/^\/ai-lab\/families\/([^/]+)/)
 
   if (machineMatch?.[1] && machineMatch[1] !== "add") {
     const machine = machines.find((entry) => entry.id === decodeURIComponent(machineMatch[1]))
@@ -97,6 +100,26 @@ export async function getChatbotContext(pathname: string) {
     ].join("\n")
   }
 
+  if (familyMatch?.[1]) {
+    const family = getModelFamily(decodeURIComponent(familyMatch[1]))
+
+    if (!family) {
+      return "The current URL references a model family that is not available in the current AI Lab catalog."
+    }
+
+    return [
+      `Current model family page: ${family.name}`,
+      `Summary: ${family.summary}`,
+      `Input shape: ${family.inputShape}`,
+      `Windowing: ${family.windowing}`,
+      `Target: ${family.trainingTarget}`,
+      `Output: ${family.output}`,
+      `Confidence: ${family.confidence}`,
+      `Metrics: ${family.evaluationMetrics.map((metric) => `${metric.name} - ${metric.purpose}`).join("; ")}`,
+      `Implementation notes: ${family.implementationNotes.join("; ")}`,
+    ].join("\n")
+  }
+
   if (pathname === "/machines") {
     return [
       "Current page: Machines list.",
@@ -105,9 +128,24 @@ export async function getChatbotContext(pathname: string) {
     ].join("\n")
   }
 
+  if (pathname === "/maintenance") {
+    return [
+      "Current page: Fleet-wide maintenance logbook.",
+      `Maintenance logs shown: ${machines
+        .flatMap((machine) =>
+          machine.maintenanceLogs.map(
+            (log) => `${formatDate(log.timestamp)} - ${machine.name} - ${log.type} - ${log.status} - ${log.description}`
+          )
+        )
+        .join("; ") || "None"}`,
+      summarizeSite(),
+    ].join("\n")
+  }
+
   if (pathname === "/ai-lab") {
     return [
       "Current page: AI Lab for predictive model monitoring and configuration.",
+      `Family catalog: ${modelFamilies.map((family) => `${family.name} (${family.category})`).join("; ")}`,
       `Models shown: ${models.map((model) => `${model.name} (${model.family}, ${model.status})`).join("; ")}`,
       summarizeSite(),
     ].join("\n")

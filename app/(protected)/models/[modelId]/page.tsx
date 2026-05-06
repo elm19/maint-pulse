@@ -8,6 +8,7 @@ import { ModelMetricsCard } from "@/components/models/model-metrics-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { getModelFamilyByName } from "@/lib/model-families"
 import { getModelFromSupabase } from "@/lib/supabase-data"
 
 export async function generateMetadata(props: PageProps<"/models/[modelId]">): Promise<Metadata> {
@@ -26,6 +27,8 @@ export default async function ModelDetailPage(props: PageProps<"/models/[modelId
   if (!model) {
     notFound()
   }
+
+  const family = getModelFamilyByName(model.family)
 
   return (
     <div className="space-y-8">
@@ -65,7 +68,13 @@ export default async function ModelDetailPage(props: PageProps<"/models/[modelId
             </div>
             <div className="rounded-xl border border-border/70 bg-background/70 p-4">
               <p className="text-sm text-muted-foreground">Base model family</p>
-              <p className="mt-2 text-lg font-semibold">{model.family}</p>
+              {family ? (
+                <Link href={`/ai-lab/families/${family.id}`} className="mt-2 inline-flex text-lg font-semibold text-primary">
+                  {family.name}
+                </Link>
+              ) : (
+                <p className="mt-2 text-lg font-semibold">{model.family}</p>
+              )}
             </div>
             <div className="rounded-xl border border-border/70 bg-background/70 p-4">
               <p className="text-sm text-muted-foreground">Status</p>

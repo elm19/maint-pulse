@@ -30,7 +30,7 @@ export function TrainingWizard({ machine }: { machine: Machine }) {
       setTrainingState("complete")
       toast({
         title: "Mock training completed",
-        description: `${selectedModel} finished for ${machine.name}.`,
+        description: `${selectedModel.name} finished for ${machine.name}.`,
       })
     }, 1600)
     return () => window.clearTimeout(timer)
@@ -96,13 +96,14 @@ export function TrainingWizard({ machine }: { machine: Machine }) {
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {modelFamilies.map((family) => (
                 <button
-                  key={family}
+                  key={family.id}
                   type="button"
                   onClick={() => setSelectedModel(family)}
-                  className={`rounded-xl border p-5 text-left transition-colors ${selectedModel === family ? "border-primary bg-primary/10" : "border-border bg-background/70"}`}
+                  className={`rounded-xl border p-5 text-left transition-colors ${selectedModel.id === family.id ? "border-primary bg-primary/10" : "border-border bg-background/70"}`}
                 >
                   <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Model family</p>
-                  <p className="mt-2 text-lg font-semibold">{family}</p>
+                  <p className="mt-2 text-lg font-semibold">{family.name}</p>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{family.summary}</p>
                 </button>
               ))}
             </div>

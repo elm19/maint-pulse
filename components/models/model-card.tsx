@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { getModelFamilyByName } from "@/lib/model-families"
 import type { PredictiveModel } from "@/lib/types"
 
 const modelStatusVariant = {
@@ -20,6 +21,8 @@ export function ModelCard({
   model: PredictiveModel
   machineName: string
 }) {
+  const family = getModelFamilyByName(model.family)
+
   return (
     <Card className="h-full bg-card/80">
       <CardHeader className="space-y-3">
@@ -31,7 +34,13 @@ export function ModelCard({
           <Badge variant={modelStatusVariant[model.status]}>{model.status}</Badge>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Badge variant="outline">{model.family}</Badge>
+          {family ? (
+            <Link href={`/ai-lab/families/${family.id}`}>
+              <Badge variant="outline">{family.shortName}</Badge>
+            </Link>
+          ) : (
+            <Badge variant="outline">{model.family}</Badge>
+          )}
           <Badge variant="outline">{model.predictionType.replaceAll("_", " ")}</Badge>
         </div>
       </CardHeader>

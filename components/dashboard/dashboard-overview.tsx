@@ -67,7 +67,12 @@ export function DashboardOverview({
       <section className="grid gap-4 xl:grid-cols-[1.1fr_0.9fr]">
         <Card className="bg-card/80">
           <CardHeader>
-            <CardTitle>Recent maintenance activity</CardTitle>
+            <div className="flex items-center justify-between gap-3">
+              <CardTitle>Recent maintenance activity</CardTitle>
+              <Link href="/maintenance" className="text-sm font-medium text-primary">
+                View all
+              </Link>
+            </div>
           </CardHeader>
           <CardContent className="space-y-4">
             {recentMaintenance.map((log) => {

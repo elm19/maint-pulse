@@ -1,7 +1,11 @@
-import { BrainCircuit } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Cpu } from "lucide-react"
 
-import { ModelCard } from "@/components/models/model-card"
 import { PageHeader } from "@/components/dashboard/page-header"
+import { TrainedModelList } from "@/components/models/trained-model-list"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { modelFamilies } from "@/lib/model-families"
 import { getAppDataset } from "@/lib/supabase-data"
 
 export const metadata = {
@@ -18,28 +22,53 @@ export default async function AiLabPage() {
         title="Model registry"
         description="Browse all trained, training, failed, draft, and deployed predictive maintenance models across the fleet."
       />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {models.map((model) => (
-          <ModelCard
-            key={model.id}
-            model={model}
-            machineName={machines.find((machine) => machine.id === model.machineId)?.name ?? "Unknown machine"}
-          />
-        ))}
-      </div>
-      <div className="rounded-xl border border-border/70 bg-card/80 p-6">
-        <div className="flex items-start gap-3">
-          <div className="rounded-xl border border-primary/20 bg-primary/10 p-3 text-primary">
-            <BrainCircuit className="size-5" />
-          </div>
-          <div>
-            <h2 className="text-lg font-semibold">Current scope</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-              The model registry now reads from Supabase. Training itself is still a mocked UX flow, but the same pages are ready to sit on top of real jobs and experiment tracking later.
-            </p>
-          </div>
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-xl font-semibold">Model families</h2>
+          <p className="text-sm text-muted-foreground">
+            Reusable architectures for remaining useful life prediction. Each family can be trained per machine with that machine&apos;s sensors and window size.
+          </p>
         </div>
-      </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {modelFamilies.map((family) => (
+            <Card key={family.id} className="h-full bg-card/80">
+              <CardHeader className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="rounded-xl border border-primary/20 bg-primary/10 p-3 text-primary">
+                    <Cpu className="size-5" />
+                  </div>
+                  <Badge variant="outline">{family.category}</Badge>
+                </div>
+                <div>
+                  <CardTitle>{family.name}</CardTitle>
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{family.summary}</p>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="outline">RUL</Badge>
+                  <Badge variant="outline">confidence</Badge>
+                  <Badge variant="outline">{family.windowing.includes("fixed") ? "fixed window" : "window features"}</Badge>
+                </div>
+                <Link href={`/ai-lab/families/${family.id}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                  Open architecture
+                  <ArrowRight className="size-4" />
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-xl font-semibold">Trained machine models</h2>
+          <p className="text-sm text-muted-foreground">
+            Final trained instances attached to machines. These use one of the families above, plus a machine-specific sensor set, dataset, and configuration.
+          </p>
+        </div>
+        <TrainedModelList models={models} machines={machines} />
+      </section>
     </div>
   )
 }

@@ -26,6 +26,7 @@ const starterMessages: ChatMessage[] = [
 function getPageEvent(pathname: string) {
   const machineMatch = pathname.match(/^\/machines\/([^/]+)/)
   const modelMatch = pathname.match(/^\/models\/([^/]+)/)
+  const familyMatch = pathname.match(/^\/ai-lab\/families\/([^/]+)/)
 
   if (machineMatch?.[1] && machineMatch[1] !== "add") {
     return `event:on page:machine:${decodeURIComponent(machineMatch[1])}`
@@ -35,12 +36,20 @@ function getPageEvent(pathname: string) {
     return `event:on page:model:${decodeURIComponent(modelMatch[1])}`
   }
 
+  if (familyMatch?.[1]) {
+    return `event:on page:model-family:${decodeURIComponent(familyMatch[1])}`
+  }
+
   if (pathname === "/machines/add") {
     return "event:on page:add-machine"
   }
 
   if (pathname === "/machines") {
     return "event:on page:machines"
+  }
+
+  if (pathname === "/maintenance") {
+    return "event:on page:maintenance"
   }
 
   if (pathname === "/ai-lab") {

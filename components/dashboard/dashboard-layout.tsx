@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, LayoutDashboard, Menu, PlusSquare, Settings2, Wrench } from "lucide-react"
+import { BrainCircuit, ClipboardList, LayoutDashboard, Menu, PlusSquare, Settings2, Wrench } from "lucide-react"
 
 import { ThemeToggle } from "@/components/theme/theme-toggle"
 import { LogoutButton } from "@/components/logout-button"
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils"
 const navigation = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/machines", label: "Machines", icon: Wrench },
+  { href: "/maintenance", label: "Maintenance", icon: ClipboardList },
   { href: "/machines/add", label: "Add Machine", icon: PlusSquare },
   { href: "/ai-lab", label: "AI Lab", icon: BrainCircuit },
   { href: "/settings", label: "Settings", icon: Settings2 },
