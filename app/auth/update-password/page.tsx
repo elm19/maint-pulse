@@ -1,11 +1,15 @@
-import { UpdatePasswordForm } from '@/components/update-password-form'
+import { AuthShell } from "@/components/auth/auth-shell"
+import { UpdatePasswordForm } from "@/components/update-password-form"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <AuthShell
+      title="Set a new password"
+      description="Finish the recovery flow and return to the dashboard."
+    >
+      <div className="w-full">
         <UpdatePasswordForm />
       </div>
-    </div>
+    </AuthShell>
   )
 }

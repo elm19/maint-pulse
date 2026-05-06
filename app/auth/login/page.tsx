@@ -1,11 +1,15 @@
-import { LoginForm } from '@/components/login-form'
+import { AuthShell } from "@/components/auth/auth-shell"
+import { LoginForm } from "@/components/login-form"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <AuthShell
+      title="Sign in to your workspace"
+      description="Access fleet health, maintenance workflows, and model operations from one industrial dashboard."
+    >
+      <div className="w-full">
         <LoginForm />
       </div>
-    </div>
+    </AuthShell>
   )
 }

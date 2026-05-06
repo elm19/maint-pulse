@@ -1,22 +1,19 @@
-import { redirect } from 'next/navigation'
-
-import { LogoutButton } from '@/components/logout-button'
-import { createClient } from '@/lib/server'
+import { DashboardOverview } from "@/components/dashboard/dashboard-overview"
+import { getAppDataset } from "@/lib/supabase-data"
+import { createClient } from "@/lib/server"
 
 export default async function ProtectedPage() {
   const supabase = await createClient()
-
-  const { data, error } = await supabase.auth.getClaims()
-  if (error || !data?.claims) {
-    redirect('/auth/login')
-  }
+  const { data } = await supabase.auth.getClaims()
+  const dataset = await getAppDataset()
 
   return (
-    <div className="flex h-svh w-full items-center justify-center gap-2">
-      <p>
-        Hello <span>{data.claims.email}</span>
-      </p>
-      <LogoutButton />
-    </div>
+    <DashboardOverview
+      userEmail={data?.claims?.email ?? "operator@pulsemaint.ai"}
+      machines={dataset.machines}
+      models={dataset.models}
+      recentMaintenance={dataset.recentMaintenance}
+      recentPredictions={dataset.recentPredictions}
+    />
   )
 }

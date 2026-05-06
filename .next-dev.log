@@ -1,0 +1,84 @@
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://127.0.0.1:3001
+- Network:       http://127.0.0.1:3001
+- Environments: .env
+✓ Ready in 1887ms
+
+○ Compiling /auth/login ...
+○ Compiling / ...
+✓ Finished filesystem cache database compaction in 14.2s
+ GET / 307 in 21.3s (next.js: 12.9s, proxy.ts: 2.1s, application-code: 6.2s)
+○ Compiling /protected ...
+ GET /protected 200 in 16.3s (next.js: 10.0s, proxy.ts: 179ms, application-code: 6.1s)
+ GET /auth/login 200 in 1713ms (next.js: 271ms, proxy.ts: 302ms, application-code: 1141ms)
+○ Compiling /auth/sign-up ...
+ GET /auth/sign-up 200 in 14.4s (next.js: 12.6s, proxy.ts: 296ms, application-code: 1515ms)
+ HEAD /auth/sign-up 200 in 1769ms (next.js: 171ms, proxy.ts: 811ms, application-code: 786ms)
+ HEAD /auth/login 200 in 1845ms (next.js: 704ms, proxy.ts: 763ms, application-code: 378ms)
+○ Compiling /protected/machines ...
+ GET /protected/machines 200 in 13.4s (next.js: 10.1s, proxy.ts: 98ms, application-code: 3.2s)
+✓ Finished writing to filesystem cache in 14.4s
+✓ Compiled in 17.9s
+ GET /protected/machines 200 in 11.7s (next.js: 5.9s, proxy.ts: 5.2s, application-code: 689ms)
+ HEAD /auth/login 200 in 2.4s (next.js: 223ms, proxy.ts: 382ms, application-code: 1794ms)
+✓ Finished writing to filesystem cache in 10.8s
+ GET /protected/machines 200 in 5.6s (next.js: 53ms, proxy.ts: 5.2s, application-code: 343ms)
+ GET /protected/machines 200 in 318ms (next.js: 10ms, proxy.ts: 16ms, application-code: 291ms)
+ GET /protected/machines 200 in 2.5s (next.js: 13ms, proxy.ts: 18ms, application-code: 2.4s)
+ GET /protected/machines 200 in 2.6s (next.js: 16ms, proxy.ts: 16ms, application-code: 2.5s)
+ GET /protected/machines 200 in 2.4s (next.js: 88ms, proxy.ts: 79ms, application-code: 2.3s)
+ GET /protected/machines 200 in 2.5s (next.js: 20ms, proxy.ts: 83ms, application-code: 2.4s)
+ GET /protected/machines 200 in 2.5s (next.js: 155ms, proxy.ts: 69ms, application-code: 2.3s)
+ GET /protected/machines 200 in 2.5s (next.js: 796ms, proxy.ts: 66ms, application-code: 1658ms)
+ GET /protected/machines 200 in 431ms (next.js: 38ms, proxy.ts: 47ms, application-code: 347ms)
+ GET /protected/machines 200 in 189ms (next.js: 48ms, proxy.ts: 22ms, application-code: 118ms)
+○ Compiling /protected ...
+ GET /protected 200 in 4.6s (next.js: 1918ms, proxy.ts: 776ms, application-code: 1954ms)
+ GET /protected/machines/add 200 in 13.9s (next.js: 12.7s, proxy.ts: 302ms, application-code: 919ms)
+ GET /protected/ai-lab 200 in 10.8s (next.js: 10.5s, proxy.ts: 37ms, application-code: 308ms)
+ GET /protected/machines/add 200 in 1595ms (next.js: 183ms, proxy.ts: 747ms, application-code: 665ms)
+ GET /protected/machines 200 in 976ms (next.js: 202ms, proxy.ts: 358ms, application-code: 415ms)
+○ Compiling /protected/machines/[machineId] ...
+ GET /protected/machines/compressor-a 200 in 24.7s (next.js: 23.2s, proxy.ts: 31ms, application-code: 1469ms)
+ GET /protected/machines/compressor-a 200 in 1068ms (next.js: 386ms, proxy.ts: 244ms, application-code: 439ms)
+ GET /protected/machines/compressor-a 200 in 418ms (next.js: 33ms, proxy.ts: 38ms, application-code: 347ms)
+ GET /protected/machines/compressor-a 200 in 221ms (next.js: 32ms, proxy.ts: 27ms, application-code: 162ms)
+○ Compiling /protected/machines/[machineId]/train ...
+ GET /protected/machines/compressor-a/train 200 in 21.7s (next.js: 19.3s, proxy.ts: 638ms, application-code: 1782ms)
+ GET /protected 200 in 3.4s (next.js: 261ms, proxy.ts: 2.0s, application-code: 1103ms)
+ GET /protected 200 in 139ms (next.js: 43ms, proxy.ts: 39ms, application-code: 58ms)
+ GET /protected 200 in 424ms (next.js: 34ms, proxy.ts: 32ms, application-code: 358ms)
+ GET /protected/machines 200 in 347ms (next.js: 78ms, proxy.ts: 33ms, application-code: 237ms)
+ GET /protected/machines/compressor-a 200 in 330ms (next.js: 161ms, proxy.ts: 45ms, application-code: 124ms)
+ GET /protected/ai-lab 200 in 705ms (next.js: 189ms, proxy.ts: 184ms, application-code: 331ms)
+ GET /protected/machines 200 in 181ms (next.js: 39ms, proxy.ts: 34ms, application-code: 108ms)
+ GET /protected/machines/compressor-a 200 in 347ms (next.js: 68ms, proxy.ts: 23ms, application-code: 255ms)
+ GET /protected/machines 200 in 112ms (next.js: 20ms, proxy.ts: 26ms, application-code: 67ms)
+ GET /protected/machines 200 in 54ms (next.js: 14ms, proxy.ts: 22ms, application-code: 18ms)
+ GET /protected/machines 200 in 82ms (next.js: 18ms, proxy.ts: 13ms, application-code: 52ms)
+ GET /protected/machines/pump-c 200 in 285ms (next.js: 105ms, proxy.ts: 98ms, application-code: 82ms)
+ GET /protected/machines/pump-c/train 200 in 196ms (next.js: 77ms, proxy.ts: 48ms, application-code: 71ms)
+○ Compiling /protected/settings ...
+ GET /protected/settings 200 in 14.2s (next.js: 13.9s, proxy.ts: 23ms, application-code: 248ms)
+ GET /protected/settings 200 in 154ms (next.js: 19ms, proxy.ts: 33ms, application-code: 101ms)
+ GET /protected/settings 200 in 89ms (next.js: 7ms, proxy.ts: 20ms, application-code: 62ms)
+ GET /protected/settings 200 in 64ms (next.js: 13ms, proxy.ts: 12ms, application-code: 39ms)
+ GET /protected/machines/add 200 in 735ms (next.js: 96ms, proxy.ts: 264ms, application-code: 375ms)
+ GET /protected/machines 200 in 305ms (next.js: 29ms, proxy.ts: 34ms, application-code: 241ms)
+ GET /protected/machines/compressor-a 200 in 326ms (next.js: 156ms, proxy.ts: 43ms, application-code: 127ms)
+ GET /protected/machines 200 in 136ms (next.js: 13ms, proxy.ts: 55ms, application-code: 68ms)
+ GET /protected/machines/pump-c 200 in 125ms (next.js: 31ms, proxy.ts: 36ms, application-code: 58ms)
+ GET /protected/machines/pump-c/train 200 in 222ms (next.js: 50ms, proxy.ts: 24ms, application-code: 148ms)
+ GET /protected 200 in 468ms (next.js: 32ms, proxy.ts: 22ms, application-code: 414ms)
+ GET /protected/machines 200 in 4.6s (next.js: 116ms, proxy.ts: 4.4s, application-code: 132ms)
+ GET /protected/settings 200 in 196ms (next.js: 95ms, proxy.ts: 26ms, application-code: 74ms)
+ GET /protected/machines/add 200 in 2.8s (next.js: 69ms, proxy.ts: 2.5s, application-code: 219ms)
+ GET /protected/ai-lab 200 in 1683ms (next.js: 138ms, proxy.ts: 1393ms, application-code: 152ms)
+ GET /protected/machines/add 200 in 266ms (next.js: 66ms, proxy.ts: 47ms, application-code: 153ms)
+ GET /protected 200 in 3.8s (next.js: 898ms, proxy.ts: 953ms, application-code: 1925ms)
+ GET /auth/login 200 in 1250ms (next.js: 244ms, proxy.ts: 12ms, application-code: 995ms)
+ GET /auth/sign-up 200 in 815ms (next.js: 360ms, proxy.ts: 163ms, application-code: 292ms)
+○ Compiling /auth/sign-up-success ...
+ GET /auth/login 200 in 656ms (next.js: 117ms, proxy.ts: 25ms, application-code: 514ms)
+ GET /auth/sign-up-success 200 in 14.3s (next.js: 11.9s, proxy.ts: 2.3s, application-code: 119ms)
+ GET /protected 200 in 346ms (next.js: 35ms, proxy.ts: 27ms, application-code: 283ms)

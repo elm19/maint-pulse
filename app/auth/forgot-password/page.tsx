@@ -1,11 +1,15 @@
-import { ForgotPasswordForm } from '@/components/forgot-password-form'
+import { AuthShell } from "@/components/auth/auth-shell"
+import { ForgotPasswordForm } from "@/components/forgot-password-form"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <AuthShell
+      title="Recover account access"
+      description="Send a reset link and get back into the maintenance workspace."
+    >
+      <div className="w-full">
         <ForgotPasswordForm />
       </div>
-    </div>
+    </AuthShell>
   )
 }
