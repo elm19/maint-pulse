@@ -31,8 +31,8 @@ export async function getChatbotContext(pathname: string) {
       }`,
     ].join("\n")
 
-  const machineMatch = pathname.match(/^\/protected\/machines\/([^/]+)/)
-  const modelMatch = pathname.match(/^\/protected\/models\/([^/]+)/)
+  const machineMatch = pathname.match(/^\/machines\/([^/]+)/)
+  const modelMatch = pathname.match(/^\/models\/([^/]+)/)
 
   if (machineMatch?.[1] && machineMatch[1] !== "add") {
     const machine = machines.find((entry) => entry.id === decodeURIComponent(machineMatch[1]))
@@ -97,7 +97,7 @@ export async function getChatbotContext(pathname: string) {
     ].join("\n")
   }
 
-  if (pathname === "/protected/machines") {
+  if (pathname === "/machines") {
     return [
       "Current page: Machines list.",
       `Machines shown: ${machines.map((machine) => `${machine.name} (${machine.code}, ${machine.status}, ${machine.location})`).join("; ")}`,
@@ -105,7 +105,7 @@ export async function getChatbotContext(pathname: string) {
     ].join("\n")
   }
 
-  if (pathname === "/protected/ai-lab") {
+  if (pathname === "/ai-lab") {
     return [
       "Current page: AI Lab for predictive model monitoring and configuration.",
       `Models shown: ${models.map((model) => `${model.name} (${model.family}, ${model.status})`).join("; ")}`,
@@ -113,7 +113,7 @@ export async function getChatbotContext(pathname: string) {
     ].join("\n")
   }
 
-  if (pathname === "/protected/settings") {
+  if (pathname === "/settings") {
     return ["Current page: Settings for the authenticated operator workspace.", summarizeSite()].join("\n")
   }
 

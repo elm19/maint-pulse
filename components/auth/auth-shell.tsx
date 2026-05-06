@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import Image from "next/image"
 import { Activity, Factory, ShieldCheck } from "lucide-react"
 
 export function AuthShell({
@@ -17,8 +18,8 @@ export function AuthShell({
         <section className="hidden border-r border-border/60 bg-card/60 px-10 py-12 backdrop-blur lg:flex lg:flex-col lg:justify-between">
           <div className="space-y-8">
             <div className="inline-flex items-center gap-3">
-              <div className="rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary">
-                <Factory className="size-5" />
+              <div className="size-11 overflow-hidden rounded-xl border border-primary/20 bg-primary/10 shadow-sm">
+                <Image src="/site-logo.png" alt="" width={44} height={44} className="size-full object-cover" priority />
               </div>
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-muted-foreground">
@@ -57,6 +58,9 @@ export function AuthShell({
         <section className="relative flex items-center justify-center px-6 py-10 md:px-10">
           <div className="w-full max-w-md space-y-6">
             <div className="space-y-2 text-center lg:hidden">
+              <div className="mx-auto mb-3 size-12 overflow-hidden rounded-xl border border-primary/20 bg-primary/10 shadow-sm">
+                <Image src="/site-logo.png" alt="" width={48} height={48} className="size-full object-cover" priority />
+              </div>
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">Pulse Maint</p>
               <h1 className="text-3xl font-semibold">Industrial maintenance intelligence</h1>
             </div>

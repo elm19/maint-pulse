@@ -1,10 +1,20 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { PageHeader } from "@/components/dashboard/page-header"
 import { TrainingWizard } from "@/components/forms/training-wizard"
 import { getMachineFromSupabase } from "@/lib/supabase-data"
 
-export default async function MachineTrainingPage(props: PageProps<"/protected/machines/[machineId]/train">) {
+export async function generateMetadata(props: PageProps<"/machines/[machineId]/train">): Promise<Metadata> {
+  const { machineId } = await props.params
+  const { machine } = await getMachineFromSupabase(machineId)
+
+  return {
+    title: machine ? `Training setup for ${machine.name}` : "Training setup",
+  }
+}
+
+export default async function MachineTrainingPage(props: PageProps<"/machines/[machineId]/train">) {
   const { machineId } = await props.params
   const { machine } = await getMachineFromSupabase(machineId)
 

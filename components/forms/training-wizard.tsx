@@ -174,10 +174,10 @@ export function TrainingWizard({ machine }: { machine: Machine }) {
               </div>
               <div className="flex flex-wrap gap-3">
                 <Button asChild>
-                  <Link href="/protected/ai-lab">View in AI Lab</Link>
+                  <Link href="/ai-lab">View in AI Lab</Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link href={`/protected/machines/${machine.id}`}>Return to machine</Link>
+                  <Link href={`/machines/${machine.id}`}>Return to machine</Link>
                 </Button>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { cache } from "react"
+
 import { createClient } from "@/lib/server"
 import type {
   Machine,
@@ -118,7 +120,7 @@ function groupBy<T>(items: T[], getKey: (item: T) => string) {
   }, {})
 }
 
-export async function getAppDataset(): Promise<AppDataset> {
+export const getAppDataset = cache(async function getAppDataset(): Promise<AppDataset> {
   const supabase = await createClient()
 
   const [
@@ -292,7 +294,7 @@ export async function getAppDataset(): Promise<AppDataset> {
     recentMaintenance,
     recentPredictions,
   }
-}
+})
 
 export async function getMachineFromSupabase(machineId: string) {
   const dataset = await getAppDataset()

@@ -3,6 +3,10 @@ import { SettingsView } from "@/components/settings/settings-view"
 import { getCurrentProfile } from "@/lib/profile"
 import { redirect } from "next/navigation"
 
+export const metadata = {
+  title: "Profile and workspace settings",
+}
+
 export default async function SettingsPage() {
   const profile = await getCurrentProfile()
 

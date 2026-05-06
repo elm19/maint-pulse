@@ -5,7 +5,10 @@ import { cn } from "@/lib/utils";
 import { AppProviders } from "@/components/providers/app-providers";
 
 export const metadata: Metadata = {
-  title: "Pulse Maint",
+  title: {
+    default: "Pulse Maint",
+    template: "%s | Pulse Maint",
+  },
   description: "Industrial predictive maintenance dashboard",
 };
 

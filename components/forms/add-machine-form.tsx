@@ -90,7 +90,7 @@ export function AddMachineForm() {
       title: "Machine created successfully",
       description: `${name} is now stored in Supabase.`,
     })
-    router.push(`/protected/machines/${machineId}`)
+    router.push(`/machines/${machineId}`)
     router.refresh()
   }
 
@@ -159,7 +159,7 @@ export function AddMachineForm() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button type="submit">Create machine</Button>
-            <Button type="button" variant="outline" onClick={() => router.push("/protected/machines")}>
+            <Button type="button" variant="outline" onClick={() => router.push("/machines")}>
               Cancel
             </Button>
           </div>

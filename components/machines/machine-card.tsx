@@ -63,7 +63,7 @@ export function MachineCard({ machine }: { machine: Machine }) {
           ))}
         </div>
         <Link
-          href={`/protected/machines/${machine.id}`}
+          href={`/machines/${machine.id}`}
           className="inline-flex items-center gap-2 text-sm font-medium text-primary"
         >
           View machine

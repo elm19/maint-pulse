@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, Factory, LayoutDashboard, Menu, PlusSquare, Settings2, Wrench } from "lucide-react"
+import { BrainCircuit, LayoutDashboard, Menu, PlusSquare, Settings2, Wrench } from "lucide-react"
 
 import { ThemeToggle } from "@/components/theme/theme-toggle"
 import { LogoutButton } from "@/components/logout-button"
@@ -12,11 +13,11 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const navigation = [
-  { href: "/protected", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/protected/machines", label: "Machines", icon: Wrench },
-  { href: "/protected/machines/add", label: "Add Machine", icon: PlusSquare },
-  { href: "/protected/ai-lab", label: "AI Lab", icon: BrainCircuit },
-  { href: "/protected/settings", label: "Settings", icon: Settings2 },
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/machines", label: "Machines", icon: Wrench },
+  { href: "/machines/add", label: "Add Machine", icon: PlusSquare },
+  { href: "/ai-lab", label: "AI Lab", icon: BrainCircuit },
+  { href: "/settings", label: "Settings", icon: Settings2 },
 ]
 
 export function DashboardLayout({
@@ -37,10 +38,10 @@ export function DashboardLayout({
         <aside className="hidden h-svh border-r border-border/70 bg-card/80 backdrop-blur md:flex md:flex-col">
           <div className="flex min-h-0 flex-1 flex-col p-6">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-3">
-                <div className="rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary">
-                  <Factory className="size-5" />
-                </div>
+            <div className="inline-flex items-center gap-3">
+              <div className="size-11 overflow-hidden rounded-xl border border-primary/20 bg-primary/10 shadow-sm">
+                <Image src="/site-logo.png" alt="" width={44} height={44} className="size-full object-cover" priority />
+              </div>
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">Pulse Maint</p>
                   <p className="text-lg font-semibold">Control room</p>
@@ -50,7 +51,7 @@ export function DashboardLayout({
             <nav className="mt-6 flex-1 space-y-2 overflow-y-auto pr-1">
               {navigation.map((item) => {
                 const Icon = item.icon
-                const active = pathname === item.href || (item.href !== "/protected" && pathname.startsWith(item.href))
+                const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
                 return (
                   <Link
                     key={item.href}
@@ -79,8 +80,8 @@ export function DashboardLayout({
           <header className="sticky top-0 z-20 border-b border-border/70 bg-background/80 px-4 py-3 backdrop-blur md:hidden">
             <div className="flex items-center justify-between gap-3">
               <div className="inline-flex items-center gap-3">
-                <div className="rounded-xl border border-primary/20 bg-primary/10 p-2 text-primary">
-                  <Factory className="size-5" />
+                <div className="size-10 overflow-hidden rounded-xl border border-primary/20 bg-primary/10 shadow-sm">
+                  <Image src="/site-logo.png" alt="" width={40} height={40} className="size-full object-cover" priority />
                 </div>
                 <div>
                   <p className="text-sm font-semibold">Pulse Maint</p>
@@ -99,7 +100,7 @@ export function DashboardLayout({
                 <UserMenu email={userEmail} username={username} compact />
                 {navigation.map((item) => {
                   const Icon = item.icon
-                  const active = pathname === item.href || (item.href !== "/protected" && pathname.startsWith(item.href))
+                  const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
                   return (
                     <Link
                       key={item.href}

@@ -3,12 +3,11 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { DatabaseZap, Plus, Wrench } from "lucide-react"
+import { CircleHelp, DatabaseZap, Layers3, Plus, Wrench } from "lucide-react"
 
 import { createClient } from "@/lib/client"
 import { SensorChart } from "@/components/charts/sensor-chart"
 import { EmptyState } from "@/components/dashboard/empty-state"
-import { KPIStatCard } from "@/components/dashboard/kpi-stat-card"
 import { AddMaintenanceLogForm } from "@/components/forms/add-maintenance-log-form"
 import { AddSensorDataForm } from "@/components/forms/add-sensor-data-form"
 import { MaintenanceLogTable } from "@/components/machines/maintenance-log-table"
@@ -17,8 +16,11 @@ import { MachineStatusBadge } from "@/components/machines/machine-status-badge"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 import { getMachineKpis } from "@/lib/kpi-utils"
 import type { Machine, MaintenanceLog, PredictiveModel, SensorReading } from "@/lib/types"
+
+type SensorChartMode = "all" | "single"
 
 export function MachineDetailView({
   machine,
@@ -32,6 +34,8 @@ export function MachineDetailView({
   const [maintenanceLogs, setMaintenanceLogs] = React.useState(machine.maintenanceLogs)
   const [showSensorForm, setShowSensorForm] = React.useState(false)
   const [showMaintenanceForm, setShowMaintenanceForm] = React.useState(false)
+  const [chartMode, setChartMode] = React.useState<SensorChartMode>("all")
+  const [selectedSensorKey, setSelectedSensorKey] = React.useState(machine.sensors[0]?.key ?? "")
 
   const machineWithLocalState = React.useMemo(
     () => ({
@@ -44,6 +48,8 @@ export function MachineDetailView({
   )
 
   const kpis = getMachineKpis(machineWithLocalState)
+  const selectedSensor = machine.sensors.find((sensor) => sensor.key === selectedSensorKey) ?? machine.sensors[0]
+  const activeSensorKey = chartMode === "single" ? selectedSensor?.key : undefined
 
   const onSensorSubmit = async (reading: SensorReading) => {
     const supabase = createClient()
@@ -193,24 +199,85 @@ export function MachineDetailView({
           </CardContent>
         </Card>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {kpis.map((kpi) => (
-            <KPIStatCard key={kpi.label} {...kpi} />
-          ))}
-        </div>
+        <Card className="bg-card/80">
+          <CardHeader className="py-4">
+            <CardTitle className="text-base">KPI snapshot</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1 pb-4">
+            {kpis.map((kpi) => (
+              <div
+                key={kpi.label}
+                className="grid min-h-10 grid-cols-[minmax(0,1fr)_auto_1.75rem] items-center gap-3 border-t border-border/70 py-1.5 first:border-t-0"
+              >
+                <p className="min-w-0 truncate text-sm font-medium">{kpi.label}</p>
+                <p className="text-right text-lg font-semibold tabular-nums tracking-tight">{kpi.value}</p>
+                {kpi.helpHref ? (
+                  <Button asChild variant="ghost" size="icon-xs">
+                    <Link href={kpi.helpHref} aria-label={`Learn more about ${kpi.label}`} title={`Learn more about ${kpi.label}`}>
+                      <CircleHelp className="size-3.5" />
+                    </Link>
+                  </Button>
+                ) : (
+                  <span aria-hidden="true" />
+                )}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
           <div>
             <h2 className="text-xl font-semibold">Sensor telemetry</h2>
             <p className="text-sm text-muted-foreground">Adaptive charting based on this machine&apos;s configured sensor set.</p>
           </div>
+          {sensorData.length ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex h-8 rounded-lg border border-border bg-background p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setChartMode("all")}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors",
+                    chartMode === "all" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <Layers3 className="size-3.5" />
+                  All sensors
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setChartMode("single")}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors",
+                    chartMode === "single" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Single sensor
+                </button>
+              </div>
+              {chartMode === "single" ? (
+                <select
+                  value={selectedSensor?.key ?? ""}
+                  onChange={(event) => setSelectedSensorKey(event.target.value)}
+                  className="h-8 rounded-lg border border-border bg-background px-2.5 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                  aria-label="Select sensor to chart"
+                >
+                  {machine.sensors.map((sensor) => (
+                    <option key={sensor.id} value={sensor.key}>
+                      {sensor.name}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         {sensorData.length ? (
           <Card className="bg-card/80">
             <CardContent className="py-5">
-              <SensorChart machine={machineWithLocalState} />
+              <SensorChart machine={machineWithLocalState} sensorKey={activeSensorKey} />
             </CardContent>
           </Card>
         ) : (
@@ -259,7 +326,7 @@ export function MachineDetailView({
             <p className="text-sm text-muted-foreground">Switch between available models or jump into configuration when the machine is not ready.</p>
           </div>
           <Button asChild variant="outline">
-            <Link href={`/protected/machines/${machine.id}/train`}>Open training setup</Link>
+            <Link href={`/machines/${machine.id}/train`}>Open training setup</Link>
           </Button>
         </div>
         <PredictionPanel machine={machineWithLocalState} models={models} />

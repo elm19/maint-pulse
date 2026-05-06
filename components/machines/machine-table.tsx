@@ -63,7 +63,7 @@ export function MachineTable({ machines }: { machines: Machine[] }) {
               return (
                 <tr key={machine.id} className="border-b border-border/50 last:border-b-0 hover:bg-muted/30">
                   <td className="px-3 py-3">
-                    <Link href={`/protected/machines/${machine.id}`} className="font-medium text-primary">
+                    <Link href={`/machines/${machine.id}`} className="font-medium text-primary">
                       {machine.name}
                     </Link>
                     <p className="mt-1 text-muted-foreground">{machine.code}</p>

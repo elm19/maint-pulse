@@ -50,7 +50,7 @@ export function ModelCard({
             </p>
           </div>
         </div>
-        <Link href={`/protected/models/${model.id}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+        <Link href={`/models/${model.id}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary">
           View model
           <ArrowRight className="size-4" />
         </Link>

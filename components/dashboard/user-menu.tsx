@@ -79,7 +79,7 @@ export function UserMenu({
 
           <div className="mt-3 space-y-1">
             <Link
-              href="/protected/settings"
+              href="/settings"
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
             >
@@ -87,7 +87,7 @@ export function UserMenu({
               Profile settings
             </Link>
             <Link
-              href="/protected/settings"
+              href="/settings"
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
             >
@@ -98,7 +98,7 @@ export function UserMenu({
 
           <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/70 pt-3">
             <Button asChild variant="ghost" size="sm">
-              <Link href="/protected/settings" onClick={() => setOpen(false)}>
+              <Link href="/settings" onClick={() => setOpen(false)}>
                 Account
               </Link>
             </Button>

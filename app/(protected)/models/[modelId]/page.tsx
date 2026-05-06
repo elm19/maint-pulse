@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
@@ -9,7 +10,16 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getModelFromSupabase } from "@/lib/supabase-data"
 
-export default async function ModelDetailPage(props: PageProps<"/protected/models/[modelId]">) {
+export async function generateMetadata(props: PageProps<"/models/[modelId]">): Promise<Metadata> {
+  const { modelId } = await props.params
+  const { model } = await getModelFromSupabase(modelId)
+
+  return {
+    title: model?.name ?? "Model not found",
+  }
+}
+
+export default async function ModelDetailPage(props: PageProps<"/models/[modelId]">) {
   const { modelId } = await props.params
   const { model, machine } = await getModelFromSupabase(modelId)
 
@@ -26,11 +36,11 @@ export default async function ModelDetailPage(props: PageProps<"/protected/model
         actions={
           <>
             <Button asChild variant="outline">
-              <Link href="/protected/ai-lab">Back to AI Lab</Link>
+              <Link href="/ai-lab">Back to AI Lab</Link>
             </Button>
             {machine ? (
               <Button asChild>
-                <Link href={`/protected/machines/${machine.id}`}>Open machine</Link>
+                <Link href={`/machines/${machine.id}`}>Open machine</Link>
               </Button>
             ) : null}
           </>

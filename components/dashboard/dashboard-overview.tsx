@@ -37,13 +37,13 @@ export function DashboardOverview({
         actions={
           <>
             <Button asChild variant="outline">
-              <Link href="/protected/machines">
+              <Link href="/machines">
                 <Wrench className="size-4" />
                 Review machines
               </Link>
             </Button>
             <Button asChild>
-              <Link href="/protected/machines/add">
+              <Link href="/machines/add">
                 <Plus className="size-4" />
                 Add new machine
               </Link>
@@ -125,7 +125,7 @@ export function DashboardOverview({
             <h2 className="text-xl font-semibold">Fleet machines</h2>
             <p className="text-sm text-muted-foreground">Live machine records with telemetry, maintenance history, and predictive model coverage.</p>
           </div>
-          <Link href="/protected/machines" className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+          <Link href="/machines" className="inline-flex items-center gap-2 text-sm font-medium text-primary">
             View all machines
             <ArrowRight className="size-4" />
           </Link>

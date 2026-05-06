@@ -7,6 +7,10 @@ import {
 } from '@/components/ui/card'
 import { AuthShell } from '@/components/auth/auth-shell'
 
+export const metadata = {
+  title: "Confirm your email",
+}
+
 export default function Page() {
   return (
     <AuthShell

@@ -1,6 +1,10 @@
 import { AuthShell } from "@/components/auth/auth-shell"
 import { SignUpForm } from "@/components/sign-up-form"
 
+export const metadata = {
+  title: "Create workspace",
+}
+
 export default function Page() {
   return (
     <AuthShell

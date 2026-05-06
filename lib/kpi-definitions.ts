@@ -1,6 +1,6 @@
 import type { KpiDefinition, KpiSlug } from "@/lib/types"
 
-export const KPI_HELP_PATH = "/protected/help/kpis"
+export const KPI_HELP_PATH = "/help/kpis"
 
 export const KPI_DEFINITIONS: KpiDefinition[] = [
   {

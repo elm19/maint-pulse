@@ -6,6 +6,10 @@ import { MachineTable } from "@/components/machines/machine-table"
 import { Button } from "@/components/ui/button"
 import { getAppDataset } from "@/lib/supabase-data"
 
+export const metadata = {
+  title: "Fleet machines",
+}
+
 export default async function MachinesPage() {
   const { machines } = await getAppDataset()
 
@@ -17,7 +21,7 @@ export default async function MachinesPage() {
         description="Search, filter, and inspect each asset across telemetry readiness, maintenance activity, and predictive model coverage."
         actions={
           <Button asChild>
-            <Link href="/protected/machines/add">
+            <Link href="/machines/add">
               <Plus className="size-4" />
               Add machine
             </Link>

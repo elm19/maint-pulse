@@ -4,7 +4,11 @@ import { Line, LineChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, X
 
 import type { Machine } from "@/lib/types"
 
-export function SensorChart({ machine }: { machine: Machine }) {
+export function SensorChart({ machine, sensorKey }: { machine: Machine; sensorKey?: string }) {
+  const visibleSensors = sensorKey
+    ? machine.sensors.filter((sensor) => sensor.key === sensorKey)
+    : machine.sensors
+
   const data = machine.sensorData.map((reading) => ({
     time: new Date(reading.timestamp).toLocaleTimeString("en-US", {
       hour: "2-digit",
@@ -28,7 +32,7 @@ export function SensorChart({ machine }: { machine: Machine }) {
             }}
           />
           <Legend verticalAlign="top" height={32} />
-          {machine.sensors.map((sensor) => (
+          {visibleSensors.map((sensor) => (
             <Line
               key={sensor.id}
               type="monotone"

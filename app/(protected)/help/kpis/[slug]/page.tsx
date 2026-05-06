@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft, BookOpenCheck } from "lucide-react"
 import { notFound } from "next/navigation"
@@ -9,7 +10,16 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { KPI_DEFINITIONS, KPI_HELP_PATH } from "@/lib/kpi-definitions"
 
-export default async function KpiHelpDetailPage(props: PageProps<"/protected/help/kpis/[slug]">) {
+export async function generateMetadata(props: PageProps<"/help/kpis/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params
+  const definition = KPI_DEFINITIONS.find((item) => item.slug === slug)
+
+  return {
+    title: definition?.label ?? "KPI detail",
+  }
+}
+
+export default async function KpiHelpDetailPage(props: PageProps<"/help/kpis/[slug]">) {
   const { slug } = await props.params
   const definition = KPI_DEFINITIONS.find((item) => item.slug === slug)
 

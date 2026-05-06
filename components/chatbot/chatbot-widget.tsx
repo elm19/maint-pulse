@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Bot, Loader2, Maximize2, MessageCircle, Minimize2, RotateCcw, Send, X } from "lucide-react"
+import { Loader2, Maximize2, Minimize2, RotateCcw, Send, X } from "lucide-react"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -23,8 +24,8 @@ const starterMessages: ChatMessage[] = [
 ]
 
 function getPageEvent(pathname: string) {
-  const machineMatch = pathname.match(/^\/protected\/machines\/([^/]+)/)
-  const modelMatch = pathname.match(/^\/protected\/models\/([^/]+)/)
+  const machineMatch = pathname.match(/^\/machines\/([^/]+)/)
+  const modelMatch = pathname.match(/^\/models\/([^/]+)/)
 
   if (machineMatch?.[1] && machineMatch[1] !== "add") {
     return `event:on page:machine:${decodeURIComponent(machineMatch[1])}`
@@ -34,19 +35,19 @@ function getPageEvent(pathname: string) {
     return `event:on page:model:${decodeURIComponent(modelMatch[1])}`
   }
 
-  if (pathname === "/protected/machines/add") {
+  if (pathname === "/machines/add") {
     return "event:on page:add-machine"
   }
 
-  if (pathname === "/protected/machines") {
+  if (pathname === "/machines") {
     return "event:on page:machines"
   }
 
-  if (pathname === "/protected/ai-lab") {
+  if (pathname === "/ai-lab") {
     return "event:on page:ai-lab"
   }
 
-  if (pathname === "/protected/settings") {
+  if (pathname === "/settings") {
     return "event:on page:settings"
   }
 
@@ -54,7 +55,7 @@ function getPageEvent(pathname: string) {
     return `event:on page:${pathname.replace(/^\/+/, "").replaceAll("/", ":")}`
   }
 
-  return pathname === "/protected" ? "event:on page:dashboard" : `event:on page:${pathname}`
+  return pathname === "/" ? "event:on page:dashboard" : `event:on page:${pathname}`
 }
 
 function renderInlineMarkdown(text: string) {
@@ -266,7 +267,7 @@ export function ChatbotWidget() {
           <header className="flex items-center justify-between gap-3 border-b border-border/70 bg-muted/40 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Bot className="size-5" />
+                <Image src="/chatbot-icon.png" alt="" width={36} height={36} className="size-9 rounded-lg object-cover" />
               </div>
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-semibold">Pulse assistant</h2>
@@ -361,7 +362,7 @@ export function ChatbotWidget() {
           onClick={() => setIsOpen(true)}
           aria-label="Open assistant"
         >
-          <MessageCircle className="size-5" />
+          <Image src="/chatbot-icon.png" alt="" width={48} height={48} className="size-12 rounded-xl object-cover" />
         </Button>
       )}
     </div>

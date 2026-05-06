@@ -6,6 +6,10 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { KPI_DEFINITIONS, getKpiHelpHref } from "@/lib/kpi-definitions"
 
+export const metadata = {
+  title: "Industrial KPI guide",
+}
+
 export default function KpiHelpPage() {
   return (
     <div className="space-y-8">

@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, BrainCircuit } from "lucide-react"
@@ -7,7 +8,16 @@ import { PageHeader } from "@/components/dashboard/page-header"
 import { Button } from "@/components/ui/button"
 import { getMachineFromSupabase } from "@/lib/supabase-data"
 
-export default async function MachineDetailPage(props: PageProps<"/protected/machines/[machineId]">) {
+export async function generateMetadata(props: PageProps<"/machines/[machineId]">): Promise<Metadata> {
+  const { machineId } = await props.params
+  const { machine } = await getMachineFromSupabase(machineId)
+
+  return {
+    title: machine?.name ?? "Machine not found",
+  }
+}
+
+export default async function MachineDetailPage(props: PageProps<"/machines/[machineId]">) {
   const { machineId } = await props.params
   const { machine, models } = await getMachineFromSupabase(machineId)
 
@@ -24,13 +34,13 @@ export default async function MachineDetailPage(props: PageProps<"/protected/mac
         actions={
           <>
             <Button asChild variant="outline">
-              <Link href="/protected/machines">
+              <Link href="/machines">
                 <ArrowLeft className="size-4" />
                 Back to machines
               </Link>
             </Button>
             <Button asChild>
-              <Link href={`/protected/machines/${machine.id}/train`}>
+              <Link href={`/machines/${machine.id}/train`}>
                 <BrainCircuit className="size-4" />
                 Configure model
               </Link>

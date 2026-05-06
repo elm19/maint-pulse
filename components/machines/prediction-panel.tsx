@@ -34,7 +34,7 @@ export function PredictionPanel({
         icon={<Bot className="size-5 text-primary" />}
         action={
           <Button asChild>
-            <Link href={`/protected/machines/${machine.id}/train`}>Configure Model</Link>
+            <Link href={`/machines/${machine.id}/train`}>Configure Model</Link>
           </Button>
         }
       />
@@ -127,10 +127,10 @@ export function PredictionPanel({
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="outline">
-                <Link href={`/protected/machines/${machine.id}/train`}>Configure Model</Link>
+                <Link href={`/machines/${machine.id}/train`}>Configure Model</Link>
               </Button>
               <Button asChild>
-                <Link href={`/protected/models/${selectedModel.id}`}>View Model</Link>
+                <Link href={`/models/${selectedModel.id}`}>View Model</Link>
               </Button>
             </div>
           </div>

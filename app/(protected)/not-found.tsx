@@ -14,10 +14,10 @@ export default function ProtectedNotFound() {
         action={
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <Link href="/protected/machines">Browse machines</Link>
+              <Link href="/machines">Browse machines</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/protected/ai-lab">Open AI Lab</Link>
+              <Link href="/ai-lab">Open AI Lab</Link>
             </Button>
           </div>
         }

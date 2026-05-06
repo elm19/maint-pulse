@@ -4,6 +4,10 @@ import { ModelCard } from "@/components/models/model-card"
 import { PageHeader } from "@/components/dashboard/page-header"
 import { getAppDataset } from "@/lib/supabase-data"
 
+export const metadata = {
+  title: "Model registry",
+}
+
 export default async function AiLabPage() {
   const { machines, models } = await getAppDataset()
 
