@@ -51,7 +51,7 @@ export function AuthShell({
             <div className="rounded-xl border border-border/70 bg-background/80 p-4">
               <Factory className="mb-3 size-5 text-amber-500" />
               <p className="font-medium">Model operations</p>
-              <p className="mt-1 text-sm text-muted-foreground">Training setup and AI Lab handoff, ready when backend lands.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Training setup and AI Lab handoff for model operations.</p>
             </div>
           </div>
         </section>

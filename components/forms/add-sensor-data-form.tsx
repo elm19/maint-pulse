@@ -165,7 +165,7 @@ export function AddSensorDataForm({
               </div>
             ))}
           </div>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button className="w-full" type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Saving..." : "Add sensor data"}
           </Button>
         </>

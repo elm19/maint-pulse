@@ -283,7 +283,7 @@ export function MachineDetailView({
         ) : (
           <EmptyState
             title="No sensor data yet"
-            description="Telemetry has not been mapped for this machine. You can still stage new sensor values to preview the data entry flow."
+            description="Telemetry has not been mapped for this machine. Add sensor values to activate the trend chart and prediction workflow."
             action={
               <Button onClick={() => setShowSensorForm(true)}>
                 <Plus className="size-4" />
@@ -308,7 +308,7 @@ export function MachineDetailView({
         ) : (
           <EmptyState
             title="No maintenance logs recorded"
-            description="This machine has no mock intervention history yet. Add a log to preview how the workflow and KPI rollups behave."
+            description="This machine has no intervention history yet. Add a log to update the workflow and KPI rollups."
             action={
               <Button onClick={() => setShowMaintenanceForm(true)}>
                 <Plus className="size-4" />

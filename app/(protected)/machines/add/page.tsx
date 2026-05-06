@@ -11,7 +11,7 @@ export default function AddMachinePage() {
       <PageHeader
         eyebrow="Machine onboarding"
         title="Add a machine"
-        description="Stage a new industrial asset with markdown-style notes and a flexible sensor list. This stays local and mock-driven for now."
+        description="Stage a new industrial asset with notes, location, operating status, and a flexible sensor list."
       />
       <AddMachineForm />
     </div>

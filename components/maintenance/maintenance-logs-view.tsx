@@ -2,12 +2,13 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Clock, Factory, Plus, Wrench } from "lucide-react"
+import { ArrowRight, Plus, Search } from "lucide-react"
 
 import { AddMaintenanceLogForm } from "@/components/forms/add-maintenance-log-form"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 import { createClient } from "@/lib/client"
 import { cn } from "@/lib/utils"
 import type { Machine, MaintenanceLog, MaintenanceType } from "@/lib/types"
@@ -19,19 +20,11 @@ type MaintenanceLogWithMachine = MaintenanceLog & {
 }
 
 const typeStyles: Record<MaintenanceType, string> = {
-  inspection: "border-sky-300/60 bg-gradient-to-r from-sky-500/15 via-card to-card",
-  preventive: "border-emerald-300/60 bg-gradient-to-r from-emerald-500/15 via-card to-card",
-  corrective: "border-rose-300/70 bg-gradient-to-r from-rose-500/15 via-card to-card",
-  calibration: "border-violet-300/60 bg-gradient-to-r from-violet-500/15 via-card to-card",
-  lubrication: "border-amber-300/70 bg-gradient-to-r from-amber-500/15 via-card to-card",
-}
-
-const typeDotStyles: Record<MaintenanceType, string> = {
-  inspection: "bg-sky-500",
-  preventive: "bg-emerald-500",
-  corrective: "bg-rose-500",
-  calibration: "bg-violet-500",
-  lubrication: "bg-amber-500",
+  inspection: "border-l-sky-500 bg-sky-500/5",
+  preventive: "border-l-emerald-500 bg-emerald-500/5",
+  corrective: "border-l-rose-500 bg-rose-500/5",
+  calibration: "border-l-violet-500 bg-violet-500/5",
+  lubrication: "border-l-amber-500 bg-amber-500/5",
 }
 
 const statusVariant = {
@@ -51,6 +44,8 @@ function normalizeLog(log: MaintenanceLog, machine: Machine): MaintenanceLogWith
 
 export function MaintenanceLogsView({ machines }: { machines: Machine[] }) {
   const [selectedMachineId, setSelectedMachineId] = React.useState(machines[0]?.id ?? "")
+  const [query, setQuery] = React.useState("")
+  const [type, setType] = React.useState<MaintenanceType | "all">("all")
   const [logs, setLogs] = React.useState<MaintenanceLogWithMachine[]>(
     machines
       .flatMap((machine) => machine.maintenanceLogs.map((log) => normalizeLog(log, machine)))
@@ -59,6 +54,17 @@ export function MaintenanceLogsView({ machines }: { machines: Machine[] }) {
   const [showForm, setShowForm] = React.useState(false)
 
   const selectedMachine = machines.find((machine) => machine.id === selectedMachineId) ?? machines[0]
+  const filteredLogs = logs.filter((log) => {
+    const normalizedQuery = query.toLowerCase()
+    const matchesQuery =
+      log.machineName.toLowerCase().includes(normalizedQuery) ||
+      log.machineCode.toLowerCase().includes(normalizedQuery) ||
+      log.description.toLowerCase().includes(normalizedQuery) ||
+      log.technician.toLowerCase().includes(normalizedQuery)
+    const matchesType = type === "all" || log.type === type
+
+    return matchesQuery && matchesType
+  })
 
   const insertLogs = async (newLogs: MaintenanceLog[]) => {
     const supabase = createClient()
@@ -134,44 +140,92 @@ export function MaintenanceLogsView({ machines }: { machines: Machine[] }) {
         ) : null}
       </Card>
 
-      <section className="space-y-3">
-        {logs.map((log) => (
-          <article key={log.id} className={cn("rounded-xl border p-4 shadow-sm", typeStyles[log.type])}>
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="min-w-0 space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={cn("size-2.5 rounded-full", typeDotStyles[log.type])} />
-                  <Badge variant="outline" className="capitalize">
-                    {log.type.replace("_", " ")}
-                  </Badge>
-                  <Badge variant={statusVariant[log.status]}>{log.status.replace("_", " ")}</Badge>
-                  <span className="text-sm text-muted-foreground">{log.downtimeHours.toFixed(1)} h downtime</span>
-                </div>
-                <div>
-                  <Link href={`/machines/${log.machineId}`} className="inline-flex items-center gap-2 font-semibold text-foreground hover:text-primary">
-                    <Factory className="size-4" />
-                    {log.machineName}
-                  </Link>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {log.machineCode} - {log.machineLocation}
-                  </p>
-                </div>
-                <p className="max-w-4xl text-sm leading-6 text-muted-foreground">{log.description}</p>
-              </div>
-              <div className="shrink-0 space-y-2 text-sm text-muted-foreground lg:text-right">
-                <p className="inline-flex items-center gap-2 lg:justify-end">
-                  <Clock className="size-4" />
-                  {new Date(log.timestamp).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
-                </p>
-                <p className="inline-flex items-center gap-2 lg:justify-end">
-                  <Wrench className="size-4" />
-                  {log.technician}
-                </p>
-              </div>
+      <Card className="bg-card/80">
+        <CardHeader className="gap-4 lg:flex lg:flex-row lg:items-center lg:justify-between">
+          <CardTitle>Maintenance history</CardTitle>
+          <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+            <div className="relative min-w-64">
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                className="pl-9"
+                placeholder="Search logs, machines, or technicians"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
             </div>
-          </article>
-        ))}
-      </section>
+            <select
+              value={type}
+              onChange={(event) => setType(event.target.value as MaintenanceType | "all")}
+              className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
+              aria-label="Filter by maintenance type"
+            >
+              <option value="all">All types</option>
+              <option value="inspection">Inspection</option>
+              <option value="preventive">Preventive</option>
+              <option value="corrective">Corrective</option>
+              <option value="calibration">Calibration</option>
+              <option value="lubrication">Lubrication</option>
+            </select>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[980px] text-left text-sm">
+              <thead className="text-muted-foreground">
+                <tr className="border-b border-border/70">
+                  <th className="px-3 py-3 font-medium">Date</th>
+                  <th className="px-3 py-3 font-medium">Machine</th>
+                  <th className="px-3 py-3 font-medium">Type</th>
+                  <th className="px-3 py-3 font-medium">Description</th>
+                  <th className="px-3 py-3 font-medium">Status</th>
+                  <th className="px-3 py-3 font-medium">Downtime</th>
+                  <th className="px-3 py-3 font-medium">Technician</th>
+                  <th className="px-3 py-3 font-medium">Open</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredLogs.map((log) => (
+                  <tr key={log.id} className={cn("border-b border-border/50 border-l-4 last:border-b-0", typeStyles[log.type])}>
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      {new Date(log.timestamp).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
+                    </td>
+                    <td className="px-3 py-3">
+                      <Link href={`/machines/${log.machineId}`} className="font-medium text-primary">
+                        {log.machineName}
+                      </Link>
+                      <p className="mt-1 text-xs text-muted-foreground">{log.machineCode}</p>
+                    </td>
+                    <td className="px-3 py-3">
+                      <Badge variant="outline" className="capitalize">
+                        {log.type.replace("_", " ")}
+                      </Badge>
+                    </td>
+                    <td className="max-w-sm px-3 py-3 text-muted-foreground">
+                      <p className="line-clamp-2">{log.description}</p>
+                    </td>
+                    <td className="px-3 py-3">
+                      <Badge variant={statusVariant[log.status]}>{log.status.replace("_", " ")}</Badge>
+                    </td>
+                    <td className="px-3 py-3 whitespace-nowrap">{log.downtimeHours.toFixed(1)} h</td>
+                    <td className="px-3 py-3 whitespace-nowrap">{log.technician}</td>
+                    <td className="px-3 py-3">
+                      <Link href={`/maintenance/${log.id}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                        Details
+                        <ArrowRight className="size-4" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {filteredLogs.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-border/70 p-8 text-center text-sm text-muted-foreground">
+                No maintenance logs match the current filters.
+              </div>
+            ) : null}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }

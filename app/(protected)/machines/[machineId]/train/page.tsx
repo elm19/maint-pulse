@@ -27,7 +27,7 @@ export default async function MachineTrainingPage(props: PageProps<"/machines/[m
       <PageHeader
         eyebrow="Model training"
         title={`Training setup for ${machine.name}`}
-        description="Step through dataset preparation, sensor mapping, model family selection, and mocked training results."
+        description="Step through dataset preparation, sensor mapping, model family selection, and training results."
       />
       <TrainingWizard machine={machine} />
     </div>
